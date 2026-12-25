@@ -1,0 +1,41 @@
+# Environment variables and secret API keys
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python virtual environments
+venv/
+.venv/
+env/
+.conda/
+
+# VS Code local settings
+.vscode/
+
+# Generated modernization files
+.github/modernize/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Python testing cache
+.pytest_cache/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Miniconda installer
+Miniconda*.exe
