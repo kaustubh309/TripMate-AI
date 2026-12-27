@@ -91,6 +91,8 @@ COUNTRY_MAIN_AIRPORT = {
 
 
 CITY_MAIN_AIRPORT = {
+    "pune": "PNQ",
+    "pune india": "PNQ",
     "dhaka": "DAC",
     "delhi": "DEL",
     "new delhi": "DEL",
@@ -328,7 +330,7 @@ def parse_route(query: str):
     None, None  -> global live flights
     DAC, NRT    -> filtered route
     DAC, None   -> all flights from DAC
-    None, NRT   -> all flights to NRT
+    PNQ, NRT    -> destination query with the default Pune origin
     """
 
     q = query.strip()
@@ -401,7 +403,7 @@ def parse_route(query: str):
     if match:
         dest_text = match.group(1)
         arr_iata = resolve_location_to_iata(dest_text)
-        return None, arr_iata
+        return DEFAULT_ORIGIN_IATA, arr_iata
 
     # Fallback: find country/city mentions
     mentions = find_location_mentions(q)
